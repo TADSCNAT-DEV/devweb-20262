@@ -22,4 +22,5 @@ def adoteme_context(request):
         context['USUARIO'] = None
     tipo_usuario=Utils().verificar_tipo_usuario(request.user.id) if request.user.is_authenticated else None
     context['TIPO_USUARIO'] = tipo_usuario
+    context['TEMA'] = request.session.get('tema', 'light') if hasattr(request, 'session') else 'light'
     return context

@@ -318,3 +318,68 @@
 		}
 
 		
+/* ===================== Modo escuro ===================== */
+/* Ativado via data-theme="dark" na tag inicial do template.*/
+[data-theme="dark"] {
+	--page-bg: #0f1720;
+	--text-strong: #e3e9f0;
+	--text-soft: #9aa7b6;
+	--surface: #18222e;
+	--surface-soft: #1e2a38;
+	--border-dark: #2a3747;
+}
+
+[data-theme="dark"] body {
+	background: var(--page-bg);
+	color: var(--text-strong);
+}
+
+[data-theme="dark"] .main-header,
+[data-theme="dark"] .main-footer {
+	background: var(--surface);
+	border-color: var(--border-dark);
+}
+
+[data-theme="dark"] .content-card,
+[data-theme="dark"] .dashboard-panel,
+[data-theme="dark"] .error-card {
+	background: var(--surface);
+	border-color: var(--border-dark);
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .dashboard-stat:not(.is-highlight) {
+	background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
+	border-color: var(--border-dark);
+	box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .dashboard-icon {
+	background: #1d3a48;
+	color: #8fd0e6;
+}
+
+[data-theme="dark"] .quick-link {
+	background: var(--surface-soft);
+	border-color: var(--border-dark);
+	color: var(--text-strong);
+}
+
+[data-theme="dark"] .quick-link:hover {
+	background: #243345;
+	color: #8fd0e6;
+}
+
+[data-theme="dark"] .foto-preview-card {
+	background: var(--surface-soft);
+	border-color: var(--border-dark);
+}
+
+[data-theme="dark"] .foto-preview-box,
+[data-theme="dark"] .foto-preview-img {
+	background: #111a24;
+}
+
+[data-theme="dark"] .foto-preview-empty {
+	color: var(--text-soft);
+}

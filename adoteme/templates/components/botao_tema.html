@@ -1,0 +1,12 @@
+<button type="button"
+        id="botao-tema"
+        class="button is-light mr-3"
+        hx-post="{% url 'principal:alternar_tema' %}"
+        hx-target="this"
+        hx-swap="outerHTML"
+        title="{% if TEMA == 'dark' %}Ativar modo claro{% else %}Ativar modo escuro{% endif %}"
+        aria-label="{% if TEMA == 'dark' %}Ativar modo claro{% else %}Ativar modo escuro{% endif %}">
+	<span class="icon">
+		<i class="fas {% if TEMA == 'dark' %}fa-sun{% else %}fa-moon{% endif %}"></i>
+	</span>
+</button>

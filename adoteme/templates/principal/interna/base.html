@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="{{ TEMA|default:'light' }}">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,11 +9,12 @@
 	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10/dist/htmx.min.js" integrity="sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V" crossorigin="anonymous"></script>
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
 	{% block extra_head %}{% endblock %}
 </head>
-<body>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
 	<div class="columns is-gapless layout-wrapper">
 		<aside class="column is-12-mobile is-3-desktop is-2-widescreen app-sidebar">
 			<div class="app-brand">
@@ -87,6 +88,8 @@
 						<p class="heading mb-1">Area Logada</p>
 						<h2 class="title is-5 mb-0">{% block page_title %}Gestao de Animais{% endblock %}</h2>
 					</div>
+					<div class="is-flex is-align-items-center">
+						{% include "components/botao_tema.html" %}
 					{% if request.user.is_authenticated %}
 						<div class="is-flex is-align-items-center">
 							<span class="tag is-info is-light is-medium mr-3">
@@ -99,6 +102,7 @@
 							</a>
 						</div>
 					{% endif %}
+					</div>
 				</div>
 			</header>
 			{% if messages %}
@@ -117,6 +121,12 @@
 			</footer>
 		</div>
 	</div>
+	<script>
+		// Evento disparado pelo header HX-Trigger da AlternarTemaView.
+		document.body.addEventListener('temaAlterado', function (evt) {
+			document.documentElement.dataset.theme = evt.detail.tema;
+		});
+	</script>
 	{% block extra_scripts %}{% endblock %}
 </body>
 </html>
